@@ -313,7 +313,7 @@ export function hcCompactExtension(options: CompactOptions = {}) {
 									droppedCount: resolved.dropped.length,
 								},
 							});
-							return { summary };
+							return { kind: "summary", summary };
 						}
 						// A crash after the model answered reuses the answer instead of paying for it again.
 						let working = await api.memo<string>("hc-compact.working", context);
@@ -343,7 +343,7 @@ export function hcCompactExtension(options: CompactOptions = {}) {
 							summaryTokens: estimateTokens(summary),
 							model: modelName,
 						});
-						return { summary };
+						return { kind: "summary", summary };
 					} catch (error) {
 						if (context.abortSignal?.aborted) throw error;
 						// Fall back to durable's native summary; the record says so and why, and what the planner cost.
